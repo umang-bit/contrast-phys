@@ -16,9 +16,9 @@ from utils_sig import hr_fft
 
 def evaluate(pred_dir):
     npy_files = sorted(glob.glob(os.path.join(pred_dir, '*.npy')))
-    # exclude Sacred metadata
+    # exclude Sacred metadata and previous eval results
     npy_files = [f for f in npy_files if os.path.basename(f) not in
-                 ('train_list.npy', 'test_list.npy')]
+                 ('train_list.npy', 'test_list.npy', 'eval_results.npy')]
 
     print(f"Prediction directory: {pred_dir}")
     print(f"Found {len(npy_files)} prediction files")
