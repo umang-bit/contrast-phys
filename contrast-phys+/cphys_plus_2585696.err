@@ -14,3 +14,4 @@ INFO - model_train - Completed after 21:34:48
 INFO - model_pred - Running command 'my_main'
 INFO - model_pred - Started run with ID "1"
 INFO - model_pred - Completed after 0:02:15
+slurmstepd: error: *** JOB 2585696 ON gnode102 CANCELLED AT 2026-03-09T14:16:57 ***

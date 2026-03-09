@@ -42,7 +42,9 @@ echo "Test experiment number: $TEST_EXP"
 echo "========================================="
 echo "Step 3: Evaluation"
 echo "========================================="
-PRED_DIR="results/default/${TEST_EXP}/2"
+# test.py saves predictions inside the train experiment dir as a Sacred sub-run
+# The sub-run ID is typically 1 (first run inside that dir)
+PRED_DIR="results/default/${TRAIN_EXP}/1"
 
 python3 -c "
 import os, glob
@@ -50,21 +52,22 @@ import numpy as np
 from utils_sig import *
 
 pred_dir = '${PRED_DIR}'
-pred_files = sorted(glob.glob(os.path.join(pred_dir, 'pred_*.npy')))
-gt_files   = sorted(glob.glob(os.path.join(pred_dir, 'gt_*.npy')))
+npy_files = sorted(glob.glob(os.path.join(pred_dir, '*.npy')))
 
-print(f'Found {len(pred_files)} prediction files')
+print(f'Found {len(npy_files)} prediction files')
 
 hr_preds = []
 hr_gts   = []
 
-for pf, gf in zip(pred_files, gt_files):
-    pred = np.load(pf)
-    gt   = np.load(gf)
-    hr_pred = hr_fft(pred, fs=30)
-    hr_gt   = hr_fft(gt,   fs=30)
-    hr_preds.append(hr_pred)
-    hr_gts.append(hr_gt)
+for f in npy_files:
+    data = np.load(f, allow_pickle=True).item()
+    rppg_list = data['rppg_list']
+    bvp_list  = data['bvp_list']
+    for i in range(len(rppg_list)):
+        hr_pred, _, _ = hr_fft(rppg_list[i], fs=30)
+        hr_gt,   _, _ = hr_fft(bvp_list[i],  fs=30)
+        hr_preds.append(hr_pred)
+        hr_gts.append(hr_gt)
 
 hr_preds = np.array(hr_preds)
 hr_gts   = np.array(hr_gts)
@@ -73,6 +76,7 @@ mae  = np.mean(np.abs(hr_preds - hr_gts))
 rmse = np.sqrt(np.mean((hr_preds - hr_gts)**2))
 corr = np.corrcoef(hr_preds, hr_gts)[0, 1]
 
+print(f'Total clips: {len(hr_preds)}')
 print(f'MAE:     {mae:.2f}')
 print(f'RMSE:    {rmse:.2f}')
 print(f'Pearson: {corr:.4f}')
