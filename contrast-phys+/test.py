@@ -14,7 +14,7 @@ ex = Experiment('model_pred', save_git_info=False)
 def my_config():
     e = 29 # the model checkpoint at epoch e
     train_exp_name = 'default'
-    train_exp_num = 1 # the training experiment number
+    train_exp_num = 12 # the training experiment number
     train_exp_dir = './results/%s/%d'%(train_exp_name, train_exp_num) # training experiment directory
     time_interval = 30 # evaluate 30s clips
 

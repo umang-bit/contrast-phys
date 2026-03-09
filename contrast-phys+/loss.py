@@ -128,5 +128,5 @@ class CalculateNormPSD(nn.Module):
         x = x[use_freqs]
 
         # Normalize PSD
-        x = x / torch.sum(x, dim=-1, keepdim=True)
+        x = x / (torch.sum(x, dim=-1, keepdim=True) + 1e-8)
         return x

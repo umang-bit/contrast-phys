@@ -1,0 +1,87 @@
+==========================================
+SLURM_JOB_ID = 2586644
+SLURM_NODELIST = gnode107
+SLURM_JOB_GPUS = 3
+==========================================
+=========================================
+Step 1: Training
+=========================================
+Training samples: 199
+Testing samples: 36
+
+Epoch: 0
+
+Epoch: 1
+
+Epoch: 2
+
+Epoch: 3
+
+Epoch: 4
+
+Epoch: 5
+
+Epoch: 6
+
+Epoch: 7
+
+Epoch: 8
+
+Epoch: 9
+
+Epoch: 10
+
+Epoch: 11
+
+Epoch: 12
+
+Epoch: 13
+
+Epoch: 14
+
+Epoch: 15
+
+Epoch: 16
+
+Epoch: 17
+
+Epoch: 18
+
+Epoch: 19
+
+Epoch: 20
+
+Epoch: 21
+
+Epoch: 22
+
+Epoch: 23
+
+Epoch: 24
+
+Epoch: 25
+
+Epoch: 26
+
+Epoch: 27
+
+Epoch: 28
+
+Epoch: 29
+Training experiment number: 15
+=========================================
+Step 2: Testing
+=========================================
+Test experiment number: 15
+=========================================
+Step 3: Evaluation
+=========================================
+Found 0 prediction files
+MAE:     nan
+RMSE:    nan
+Pearson: nan
+HR pred  mean=nan std=nan
+HR gt    mean=nan   std=nan
+=========================================
+Pipeline complete!
+=========================================

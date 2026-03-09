@@ -1,0 +1,121 @@
+==========================================
+SLURM_JOB_ID = 2585696
+SLURM_NODELIST = gnode102
+SLURM_JOB_GPUS = 3
+==========================================
+========================================
+Contrast-Phys+ | PhysDrive NIR
+Node: gnode102
+GPUs: 0
+Start: Thu Mar  5 04:35:58 PM IST 2026
+========================================
+Thu Mar  5 16:36:00 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 570.211.01             Driver Version: 570.211.01     CUDA Version: 12.8     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3080 Ti     Off |   00000000:D5:00.0 Off |                  N/A |
+|  0%   44C    P0            100W /  350W |       0MiB /  12288MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+CUDA devices: 1
+
+======== TRAINING ========
+Start: Thu Mar  5 04:36:04 PM IST 2026
+Training samples: 206
+Testing samples: 36
+
+Epoch: 0
+
+Epoch: 1
+
+Epoch: 2
+
+Epoch: 3
+
+Epoch: 4
+
+Epoch: 5
+
+Epoch: 6
+
+Epoch: 7
+
+Epoch: 8
+
+Epoch: 9
+
+Epoch: 10
+
+Epoch: 11
+
+Epoch: 12
+
+Epoch: 13
+
+Epoch: 14
+
+Epoch: 15
+
+Epoch: 16
+
+Epoch: 17
+
+Epoch: 18
+
+Epoch: 19
+
+Epoch: 20
+
+Epoch: 21
+
+Epoch: 22
+
+Epoch: 23
+
+Epoch: 24
+
+Epoch: 25
+
+Epoch: 26
+
+Epoch: 27
+
+Epoch: 28
+
+Epoch: 29
+Training finished: Fri Mar  6 02:11:00 PM IST 2026
+Detected train experiment number: 13
+
+======== TESTING ========
+Start: Fri Mar  6 02:11:00 PM IST 2026
+Testing finished: Fri Mar  6 02:13:21 PM IST 2026
+Detected prediction experiment number: 1
+Prediction directory: results/default/13/1
+
+======== EVALUATION ========
+Start: Fri Mar  6 02:13:21 PM IST 2026
+Valid clips: 362
+
+---- PhysDrive Contrast-Phys+ Results ----
+MAE:     69.88
+RMSE:    77.86
+Pearson: 0.1792
+
+Paper reports: MAE=13.65, RMSE=16.08, P=0.05
+
+========================================
+All done: Fri Mar  6 02:13:22 PM IST 2026
+========================================
+Sleeping to hold gnode102...
